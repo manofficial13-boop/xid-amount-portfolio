@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id" class="is-intro-active">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hilman Firdaus Nurdiana — Xid Amount | Portfolio</title>
+  <meta name="description" content="Portofolio Hilman Firdaus Nurdiana (Xid Amount) — Visual & Graphic Designer, Founder of Xid Design, Video Editor, dan Mahasiswa S1 Ilmu Komunikasi STIKOM Bandung." />
+  <meta name="theme-color" content="#000000" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Hilman Firdaus Nurdiana — Xid Amount" />
+  <meta property="og:description" content="Visual & Graphic Designer — Founder of Xid Design. Dark Matte Editorial Portfolio." />
+  <meta property="og:type" content="website" />
+
+  <!-- Critical Inline CSS: Pure Pitch Black From Millisecond 0 -->
+  <style>
+    html, body {
+      background-color: #000000;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+
+  <!-- Fonts: Helvetica Neue + Inter (Swiss Editorial) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Subtle Matte Grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       KINETIC OPENING (Pure Black #000000 + Pure White #FFFFFF)
+       ========================================================= -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-label="Opening Intro">
+    <div class="intro-stage">
+      <div class="intro-sequence" aria-live="polite">
+        <span class="intro-word">Welcome</span>
+        <span class="intro-word">to</span>
+        <span class="intro-word">my</span>
+        <span class="intro-word intro-word--emphasis">Portfolio</span>
+      </div>
+      <div class="intro-brand">
+        <span class="intro-brand-main">Xid Amount.</span>
+        <span class="intro-brand-sub">HILMAN FIRDAUS NURDIANA</span>
+      </div>
+    </div>
+    <button type="button" id="skipIntroBtn" class="intro-skip" aria-label="Lewati animasi pembuka">
+      Skip Intro <span aria-hidden="true">→</span>
+    </button>
+  </div>
+
+  <!-- =========================================================
+       MINIMAL HEADER (3 Clean Links)
+       ========================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Xid Amount Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">XID AMOUNT<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#about" class="nav-link">01 · About</a>
+        <a href="#works" class="nav-link">02 · Works</a>
+        <a href="#contact" class="nav-link">03 · Contact</a>
+      </nav>
+
+      <div class="header-meta">
+        <span class="live-clock" id="bandungClock" title="Waktu Lokal Bandung (WIB)">BDG · --:-- WIB</span>
+        <button type="button" id="replayIntroBtn" class="btn-ghost-sm" title="Putar ulang opening">
+          Replay Intro
+        </button>
+        <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer-nav">
+      <a href="#about" class="mobile-nav-link"><span>01</span> About</a>
+      <a href="#works" class="mobile-nav-link"><span>02</span> Selected Works</a>
+      <a href="#contact" class="mobile-nav-link"><span>03</span> Contact</a>
+    </nav>
+    <div class="mobile-drawer-footer">
+      <a href="mailto:xidamount@gmail.com">xidamount@gmail.com</a>
+      <a href="https://instagram.com/hilmanfirdauss" target="_blank" rel="noopener noreferrer">@hilmanfirdauss</a>
+      <a href="https://instagram.com/xiddesignn" target="_blank" rel="noopener noreferrer">@xiddesignn</a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN CONTENT (4 Calm, Cohesive Sections)
+       ========================================================= -->
+  <main id="top">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+
+      <div class="container hero-container">
+        <div class="hero-top-row">
+          <div class="status-pill reveal-fade">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>OPEN FOR CREATIVE COLLABORATION &amp; ROLES</span>
+          </div>
+          <div class="hero-coords reveal-fade">
+            <span>BANDUNG, INDONESIA</span>
+            <span class="sep">/</span>
+            <span>EST. 2026</span>
+          </div>
+        </div>
+
+        <div class="hero-headline-wrap">
+          <p class="hero-eyebrow reveal-fade">PORTFOLIO ARCHIVE — XID DESIGN &amp; SELECTED WORKS</p>
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">HILMAN FIRDAUS</span></span>
+            <span class="line-mask"><span class="line-inner">NURDIANA <span class="title-slash">/</span> <span class="title-moniker">XID AMOUNT</span></span></span>
+          </h1>
+        </div>
+
+        <div class="hero-bottom-row">
+          <p class="hero-lead reveal-fade">
+            Merancang sistem visual <strong>Dark Matte Editorial</strong>, identitas brand, editing video, dan strategi komunikasi pemasaran yang rapi, jelas, dan berkarakter.
+          </p>
+
+          <div class="hero-actions reveal-fade">
+            <a href="#works" class="btn-primary">
+              <span>Lihat Works Archive</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href="#contact" class="btn-outline">
+              <span>Hubungi Saya</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-scroll-cue" aria-hidden="true">
+          <span class="scroll-cue-label">SCROLL TO EXPLORE</span>
+          <span class="scroll-cue-line"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01 · ABOUT (Split Editorial Portrait + Xid Design Positioning)
+         ========================================================= -->
+    <section class="about-section" id="about">
+      <div class="volumetric-beam" id="volumetricBeam" aria-hidden="true"></div>
+
+      <div class="container about-container">
+        <div class="about-split-grid">
+
+          <!-- Left Column: Studio Portrait Frame + Compact Profile Summary -->
+          <div class="about-media-col">
+            <figure class="portrait-card" id="aboutPortrait">
+              <img
+                src="assets/hilman-portrait.jpg"
+                alt="Hilman Firdaus Nurdiana — Founder of Xid Design"
+                loading="lazy"
+              />
+              <figcaption class="portrait-badge">BDG, ID · EST. 2026</figcaption>
+            </figure>
+
+            <!-- Option A: Editorial Profile Summary with App Logos -->
+            <dl class="profile-meta" id="profileMeta" aria-label="Ringkasan profil">
+              <div class="profile-meta-row">
+                <dt class="profile-meta-label">PENDIDIKAN</dt>
+                <dd class="profile-meta-value">S1 Ilmu Komunikasi · STIKOM Bandung</dd>
+              </div>
+              <div class="profile-meta-row">
+                <dt class="profile-meta-label">DOMISILI</dt>
+                <dd class="profile-meta-value">Bandung, Indonesia</dd>
+              </div>
+              <div class="profile-meta-row profile-meta-row--tools">
+                <dt class="profile-meta-label">TOOLS</dt>
+                <dd class="profile-tools-list">
+                  <span class="tool-badge" title="Figma">
+                    <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8.5 2h3.5v6.67H8.5a3.33 3.33 0 1 1 0-6.67Z" fill="#F24E1E"/>
+                      <path d="M12 2h3.5a3.33 3.33 0 1 1 0 6.67H12V2Z" fill="#FF7262"/>
+                      <path d="M12 8.67h3.5a3.33 3.33 0 1 1 0 6.66H12V8.67Z" fill="#1ABCFE"/>
+                      <path d="M8.5 8.67H12v6.66H8.5a3.33 3.33 0 1 1 0-6.66Z" fill="#A259FF"/>
+                      <path d="M8.5 15.33H12v3.34a3.33 3.33 0 1 1-3.5-3.34Z" fill="#0ACF83"/>
+                    </svg>
+                    <span>Figma</span>
+                  </span>
+
+                  <span class="tool-badge" title="Adobe Premiere Pro">
+                    <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#00005B" stroke="#9999FF" stroke-opacity="0.35" stroke-width="1"/>
+                      <path d="M7.2 16.5V7.7h3.45c1.1 0 1.94.25 2.52.76.58.5.87 1.2.87 2.08 0 .88-.3 1.58-.88 2.1-.59.5-1.44.76-2.56.76H9.03v3.1H7.2Zm1.83-4.56h1.35c.58 0 1.02-.12 1.32-.36.3-.24.45-.58.45-1.04 0-.45-.15-.8-.45-1.03-.3-.23-.74-.35-1.32-.35H9.03v2.78Zm6.16 4.56v-6.5h1.68v1.05h.06c.17-.37.41-.66.73-.86.32-.2.69-.3 1.1-.3.18 0 .34.02.47.06v1.63a2.2 2.2 0 0 0-.64-.08c-.48 0-.86.15-1.15.44-.29.29-.44.7-.44 1.21v3.35h-1.81Z" fill="#9999FF"/>
+                    </svg>
+                    <span>Premiere Pro</span>
+                  </span>
+
+                  <span class="tool-badge" title="CapCut">
+                    <svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="1.5" y="1.5" width="21" height="21" rx="4.5" fill="#181A19" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                      <path d="M6.2 8.2L17.8 14.5v2.1a1.2 1.2 0 0 1-1.2 1.2H7.4a1.2 1.2 0 0 1-1.2-1.2v-1.2" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M6.2 15.8L17.8 9.5V7.4a1.2 1.2 0 0 0-1.2-1.2H7.4a1.2 1.2 0 0 0-1.2 1.2v1.2" fill="none" stroke="#FFFFFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span>CapCut</span>
+                  </span>
+                </dd>
+              </div>
+              <div class="profile-meta-row">
+                <dt class="profile-meta-label">KETERSEDIAAN</dt>
+                <dd class="profile-meta-value profile-meta-avail">
+                  <span class="meta-avail-dot" aria-hidden="true"></span>
+                  <span>Terbuka untuk proyek &amp; kolaborasi</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Column: Editorial Identity, Bio & 4 Focus Areas -->
+          <div class="about-content-col">
+            <div class="about-kicker-bar">
+              <span class="section-index">01 / ABOUT</span>
+              <div class="about-kicker-line" aria-hidden="true">
+                <span class="about-kicker-accent"></span>
+              </div>
+            </div>
+
+            <h2 class="about-name">
+              <span class="line-mask"><span class="line-inner">HILMAN FIRDAUS</span></span>
+              <span class="line-mask"><span class="line-inner">NURDIANA</span></span>
+              <span class="line-mask"><span class="line-inner about-name-outline">/ XID AMOUNT</span></span>
+            </h2>
+
+            <p class="about-role">VISUAL &amp; GRAPHIC DESIGNER — FOUNDER OF XID DESIGN</p>
+
+            <p class="about-statement" id="aboutStatement">
+              Sebagai mahasiswa S1 Ilmu Komunikasi di STIKOM Bandung sekaligus penggagas Xid Design, saya berfokus pada perancangan identitas visual, tata letak editorial, dan produksi konten digital. Berangkat dari pengalaman membangun brand kuliner mandiri hingga mengkurasi karya desain, saya terbiasa menerjemahkan pesan menjadi tampilan visual yang rapi, komunikatif, dan mudah dipahami.
+            </p>
+
+            <div class="about-divider" aria-hidden="true"></div>
+
+            <!-- 4 Clean Typographic Focus Items (Realistis & Terbukti) -->
+            <div class="focus-stack" aria-label="Fokus keahlian">
+              <div class="focus-item">
+                <h3 class="focus-item-head">
+                  <span class="focus-num">01</span>
+                  <span class="focus-dot" aria-hidden="true">·</span>
+                  <span class="focus-title">GRAPHIC &amp; BRAND DESIGN</span>
+                </h3>
+                <p class="focus-desc">Identitas visual, logo, kemasan, dan guideline bergaya Dark Matte Editorial.</p>
+              </div>
+
+              <div class="focus-item">
+                <h3 class="focus-item-head">
+                  <span class="focus-num">02</span>
+                  <span class="focus-dot" aria-hidden="true">·</span>
+                  <span class="focus-title">EDITORIAL &amp; SOCIAL VISUALS</span>
+                </h3>
+                <p class="focus-desc">Sistem carousel 4:5, tipografi kontras tinggi, dan grid rhythm di @xiddesignn.</p>
+              </div>
+
+              <div class="focus-item">
+                <h3 class="focus-item-head">
+                  <span class="focus-num">03</span>
+                  <span class="focus-dot" aria-hidden="true">·</span>
+                  <span class="focus-title">VIDEO EDITING &amp; MOTION</span>
+                </h3>
+                <p class="focus-desc">Editing konten short-form (TikTok/Reels) serta eksperimen visual storytelling vertikal 9:16.</p>
+              </div>
+
+              <div class="focus-item">
+                <h3 class="focus-item-head">
+                  <span class="focus-num">04</span>
+                  <span class="focus-dot" aria-hidden="true">·</span>
+                  <span class="focus-title">MARKETING COMMUNICATION</span>
+                </h3>
+                <p class="focus-desc">Strategi pesan brand, riset komunikasi pemasaran, dan eksekusi konten jualan digital.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 · SELECTED WORKS (Cinematic Cover -> In-Place 3D Unfold)
+         ========================================================= -->
+    <section class="works-section" id="works" data-state="cover">
+      <div class="container">
+        <div class="works-header">
+          <div>
+            <span class="section-index">02 / SELECTED WORKS</span>
+            <h2 class="section-title">
+              <span class="line-mask"><span class="line-inner">Selected Works</span></span>
+            </h2>
+          </div>
+
+          <div class="deck-nav-buttons" id="deckTopControls" aria-hidden="true">
+            <button type="button" id="deckCollapseBtn" class="btn-ghost-sm" aria-label="Kembali ke tampilan sampul">← Cover</button>
+            <button type="button" id="deckPrevBtn" class="btn-circle" aria-label="Proyek sebelumnya">←</button>
+            <span class="deck-counter" id="deckCounter">01 / 03</span>
+            <button type="button" id="deckNextBtn" class="btn-circle" aria-label="Proyek berikutnya">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Stage: Starts as 1 Cinematic Layer -> Unfolds Smoothly In Place into 3D Deck -->
+      <div class="deck-viewport" id="deckViewport" tabindex="0" aria-label="Galeri proyek terpilih">
+        <div class="deck-sage-aura" id="deckSageAura" aria-hidden="true"></div>
+
+        <!-- Single Cinematic Cover Layer (Initial State) -->
+        <div class="works-cover-wrap" id="worksCoverWrap">
+          <article
+            class="works-cover-layer"
+            id="worksCoverLayer"
+            role="button"
+            tabindex="0"
+            aria-label="Buka Arsip Karya — 2026 untuk melihat tiga proyek utama"
+          >
+            <div class="cover-spotlight" aria-hidden="true"></div>
+            <div class="cover-ambient" aria-hidden="true"></div>
+
+            <div class="cover-top-row">
+              <span class="cover-kicker">SELECTED ARCHIVE</span>
+              <span class="cover-count">03 PROYEK · 2026</span>
+            </div>
+
+            <div class="cover-center">
+              <h3 class="cover-title">Arsip Karya — 2026</h3>
+              <p class="cover-subtitle">
+                Tiga proyek utama dari Xid Design, Dendeng Karya Mandiri, hingga Xid Amount.
+              </p>
+            </div>
+
+            <div class="cover-bottom-row">
+              <div class="cover-index-list" aria-hidden="true">
+                <span>01 · Dendeng KM</span>
+                <span class="cover-sep">/</span>
+                <span>02 · Xid Design</span>
+                <span class="cover-sep">/</span>
+                <span>03 · Xid Amount</span>
+              </div>
+              <span class="cover-cta">
+                <span>Lihat Karya</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Edge Arrows (Reveal after unfold) -->
+        <button type="button" id="deckEdgePrev" class="deck-edge-arrow deck-edge-arrow--prev" aria-label="Proyek sebelumnya" aria-hidden="true">
+          <span aria-hidden="true">←</span>
+        </button>
+        <button type="button" id="deckEdgeNext" class="deck-edge-arrow deck-edge-arrow--next" aria-label="Proyek berikutnya" aria-hidden="true">
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <!-- 3D Floating Project Deck (Unfolds cleanly in place) -->
+        <div class="deck-stage" id="deckStage" aria-hidden="true">
+          <!-- Editorial project artboards injected from js/projects.js -->
+        </div>
+      </div>
+
+      <!-- Clean Bottom Pill Selector (Reveals after unfold) -->
+      <div class="container">
+        <div class="deck-footer-bar" id="deckFooterBar" aria-hidden="true">
+          <div class="deck-pills" id="deckPills" role="tablist" aria-label="Pilih proyek">
+            <!-- Pills injected from js/projects.js -->
+          </div>
+          <button type="button" id="openActiveFullBtn" class="btn-outline">
+            <span>Buka Detail Proyek</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 · GET IN TOUCH
+         ========================================================= -->
+    <section class="contact-section" id="contact">
+      <div class="contact-glow" aria-hidden="true"></div>
+      <div class="container contact-container">
+        <span class="section-index">03 / GET IN TOUCH</span>
+
+        <h2 class="contact-headline">
+          <span class="line-mask"><span class="line-inner">Got a project in mind?</span></span>
+          <span class="line-mask"><span class="line-inner">Let’s bring your ideas to <span class="accent-glow-text">life.</span></span></span>
+        </h2>
+
+        <p class="contact-sub">
+          Terbuka untuk proyek desain grafis &amp; editorial, identitas brand, editing konten visual, maupun peluang kolaborasi kreatif di Bandung dan remote.
+        </p>
+
+        <div class="contact-actions">
+          <a href="mailto:xidamount@gmail.com" class="btn-primary btn-lg">
+            <span>xidamount@gmail.com</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button type="button" id="copyEmailBtn" class="btn-outline btn-lg" data-email="xidamount@gmail.com">
+            <span>Copy Email</span>
+          </button>
+        </div>
+
+        <div class="social-grid">
+          <a href="https://instagram.com/hilmanfirdauss" target="_blank" rel="noopener noreferrer" class="social-card">
+            <span class="social-label">INSTAGRAM · PERSONAL</span>
+            <span class="social-handle">@hilmanfirdauss <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="https://instagram.com/xiddesignn" target="_blank" rel="noopener noreferrer" class="social-card">
+            <span class="social-label">INSTAGRAM · DESIGN PORTFOLIO</span>
+            <span class="social-handle">@xiddesignn <span aria-hidden="true">↗</span></span>
+          </a>
+          <a href="mailto:xidamount@gmail.com" class="social-card">
+            <span class="social-label">DIRECT EMAIL</span>
+            <span class="social-handle">xidamount@gmail.com <span aria-hidden="true">↗</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">HILMAN FIRDAUS NURDIANA — XID AMOUNT</span>
+        <span class="footer-copy">© 2026 · Bandung, Indonesia</span>
+      </div>
+      <div class="footer-right">
+        <a href="#top" class="back-top-btn">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FULL-VIEWPORT CASE STUDY OVERLAY (100vw × 100vh)
+       ========================================================= -->
+  <div class="full-layer-modal" id="fullLayerModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalProjectTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel" id="modalPanel">
+      <header class="modal-topbar">
+        <div class="modal-topbar-left">
+          <span class="modal-index" id="modalProjectIndex">01 / 03</span>
+          <span class="modal-category" id="modalProjectCategory">BRAND &amp; E-COMMERCE</span>
+        </div>
+        <div class="modal-topbar-right">
+          <button type="button" id="modalPrevBtn" class="btn-ghost-sm" aria-label="Proyek sebelumnya">← Prev</button>
+          <button type="button" id="modalNextBtn" class="btn-ghost-sm" aria-label="Proyek berikutnya">Next →</button>
+          <button type="button" id="closeModalBtn" class="btn-close-modal" aria-label="Tutup detail proyek">
+            <span>Tutup</span> <kbd>ESC</kbd>
+          </button>
+        </div>
+      </header>
+
+      <div class="modal-scroll-body" id="modalScrollBody">
+        <!-- Case study details injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Gallery Image Lightbox -->
+  <div class="image-lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Pratinjau gambar penuh">
+    <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Tutup pratinjau">Tutup · ESC</button>
+    <figure class="lightbox-figure" id="lightboxFigure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Email berhasil disalin!</div>
+
+  <!-- GSAP 3 + ScrollTrigger CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Modular Project Data & Application Logic -->
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

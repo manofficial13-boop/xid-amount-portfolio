@@ -1,0 +1,132 @@
+/* =========================================================
+   XID AMOUNT — SELECTED WORKS DATA (v8 — Real Project Assets)
+   Tips update mandiri:
+   - Ganti `image` untuk ubah cover kartu 3D & banner atas.
+   - Tambah objek `{ src: "assets/...", caption: "..." }` di `gallery`
+     untuk nambah foto di halaman Detail Proyek.
+   ========================================================= */
+
+window.XID_PROJECTS = [
+  {
+    id: "dendeng-karya-mandiri",
+    index: "01",
+    shortLabel: "Dendeng KM",
+    year: "2026",
+    category: "Brand & E-Commerce",
+    title: "Dendeng Karya Mandiri",
+    tagline: "Identitas brand KM, foto produk studio, landing page web, dan katalog dendeng ayam khas Bandung.",
+    role: "Founder & Brand Direction",
+    client: "Dendeng Karya Mandiri (Bandung)",
+    tools: "Figma · Sony Fix Lens · TikTok Live · Marketplace",
+    status: "Active Business",
+    image: "assets/dkm-web-cover.jpg",
+    imagePosition: "center top",
+    galleryLayout: "grid-2",
+    gallery: [
+      { src: "assets/dkm-all-variant.jpg", caption: "01 · Katalog Lengkap Varian Produk" },
+      { src: "assets/dkm-press-original.jpg", caption: "02 · Dendeng Ayam Press Original" },
+      { src: "assets/dkm-awur-box.jpg", caption: "03 · Dendeng Ayam Awur Box" },
+      { src: "assets/dkm-awur-pouch.jpg", caption: "04 · Dendeng Ayam Awur Pouch" }
+    ],
+    poster: {
+      kicker: "BRAND SYSTEM · BANDUNG",
+      display: "KM — DENDENG AYAM",
+      sub: "PRESS · AWUR POUCH · AWUR BOX · LIVE COMMERCE",
+      glow: "radial-gradient(circle at 75% 22%, rgba(126, 154, 135, 0.34), transparent 62%)"
+    },
+    challenge:
+      "Menghadirkan produk kuliner dendeng ayam produksi Bandung dengan tampilan yang lebih rapi, modern, dan terpercaya bagi pembeli online—sekaligus menata alur checkout ritel agar lebih efisien tanpa tergerus biaya kirim.",
+    approach:
+      "Merancang identitas monogram KM, menyusun katalog 4 varian utama (Press Original, Awur Pouch, Awur Box, dan Awur Cup), memproduksi foto produk studio secara mandiri menggunakan setup meja putih dan lensa fix, membangun halaman web katalog resmi, serta memusatkan order ritel di TikTok Shop, Tokopedia, dan Shopee sementara WhatsApp khusus untuk grosir.",
+    deliverables: [
+      "Monogram Logo KM",
+      "Studio Product Photography",
+      "Brand Catalog Website",
+      "TikTok Live & Short Content",
+      "Marketplace Funnel"
+    ],
+    links: [
+      { label: "Website Katalog", url: "https://dendeng-karya-mandiri.netlify.app" },
+      { label: "Tokopedia Store", url: "https://www.tokopedia.com/dendeng-karya-mandiri/home" },
+      { label: "Shopee Store", url: "https://id.shp.ee/aTLLjWW6" }
+    ]
+  },
+  {
+    id: "xid-design",
+    index: "02",
+    shortLabel: "Xid Design",
+    year: "2026",
+    category: "Visual Design Archive",
+    title: "Xid Design (@xiddesignn)",
+    tagline: "Arsip eksplorasi visual bergaya Dark Matte Editorial, tipografi kontras tinggi, dan carousel 4:5.",
+    role: "Visual Designer",
+    client: "Personal Portfolio Account",
+    tools: "Figma · Typography · Editorial Grid",
+    status: "Ongoing",
+    image: "assets/xid-design-cover.jpg",
+    imagePosition: "center top",
+    galleryLayout: "grid-2-portrait",
+    gallery: [
+      { src: "assets/xid-design-reel03.jpg", caption: "Reel 03 · Dark Mode Not #000000 (Dark Matte System)" },
+      { src: "assets/xid-design-reel02.jpg", caption: "Reel 02 · Eye Flow 01 → 02 → 03 (Visual Hierarchy)" }
+    ],
+    poster: {
+      kicker: "INSTAGRAM PORTFOLIO · 4:5",
+      display: "DARK MATTE EDITORIAL",
+      sub: "TYPOGRAPHY · GRID RHYTHM · @XIDDESIGNN",
+      glow: "radial-gradient(circle at 28% 26%, rgba(126, 154, 135, 0.3), transparent 60%)"
+    },
+    challenge:
+      "Membangun akun portofolio desain yang punya karakter visual kuat dan konsisten sejak slide pertama—bukan sekadar kumpulan postingan acak.",
+    approach:
+      "Mengunci sistem grid 4:5, ruang negatif yang lega, dan kontras tipografi yang tegas untuk membedah prinsip desain fundamental—mulai dari alur pandang (Eye Flow) hingga sistem warna Dark Matte—menjadi karya visual editorial yang nyaman dibaca di layar mobile.",
+    deliverables: [
+      "Instagram Grid System",
+      "4:5 Editorial Visuals",
+      "Dark Matte Color System",
+      "Visual Hierarchy Studies"
+    ],
+    links: [
+      { label: "Buka @xiddesignn", url: "https://instagram.com/xiddesignn" }
+    ]
+  },
+  {
+    id: "xid-amount-football-telemetry",
+    index: "03",
+    shortLabel: "Xid Amount",
+    year: "2026",
+    category: "Motion & Visual Storytelling",
+    title: "Xid Amount — Football Telemetry",
+    tagline: "Eksperimen produksi YouTube Shorts 9:16 tentang telemetri & taktik pemain sepak bola berbasis Remotion dan 3D.",
+    role: "Creator & Motion Editor",
+    client: "Xid Amount (YouTube Shorts)",
+    tools: "Remotion · Three.js · CapCut · ElevenLabs",
+    status: "Archive Project",
+    image: "assets/xid-shorts-cover.jpg",
+    imagePosition: "center top",
+    galleryLayout: "stack-wide",
+    gallery: [
+      { src: "assets/xid-shorts-batch-1.jpg", caption: "Batch 01 · R9 vs Mbappé, Bale vs Tyreek Hill, Haaland vs Roberto Carlos" },
+      { src: "assets/xid-shorts-batch-2.jpg", caption: "Batch 02 · CR7 vs NBA, Messi vs Ronaldo, Mbappé vs Usain Bolt" }
+    ],
+    poster: {
+      kicker: "YOUTUBE SHORTS · 9:16",
+      display: "FOOTBALL TELEMETRY",
+      sub: "REMOTION · 3D TACTICAL STORYTELLING",
+      glow: "radial-gradient(circle at 50% 24%, rgba(126, 154, 135, 0.32), transparent 60%)"
+    },
+    challenge:
+      "Menyajikan analisis pergerakan dan telemetri pemain sepak bola dalam format video vertikal 9:16 yang rapi, sinematik, dan tetap dapat diproduksi secara stabil dengan perangkat spesifikasi ringan.",
+    approach:
+      "Memadukan visualisasi data komparasi atlet dan lapangan taktikal 3D menggunakan Remotion serta Three.js, overlay grafis dokumenter yang konsisten, sinkronisasi narasi audio, dan alur cloud rendering.",
+    deliverables: [
+      "9:16 Tactical Storytelling",
+      "Data & Telemetry Overlays",
+      "Consistent Shorts Identity",
+      "Audio-Synced Editing"
+    ],
+    links: [
+      { label: "Channel @XidAmount", url: "https://www.youtube.com/@XidAmount" }
+    ]
+  }
+];
