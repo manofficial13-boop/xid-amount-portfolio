@@ -1,5 +1,5 @@
 /* =========================================================
-   XID AMOUNT — MOTION & INTERACTION ENGINE (v8 — Muted Sage)
+   XID AMOUNT — MOTION & INTERACTION ENGINE (v9 — Mobile Audit Fix)
    ========================================================= */
 
 (() => {
@@ -132,12 +132,24 @@
       });
     }
 
-    if (replayBtn) {
-      replayBtn.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "instant" });
-        playIntro();
-      });
-    }
+    const handleReplay = () => {
+      const drawer = document.getElementById("mobileDrawer");
+      const mBtn = document.getElementById("mobileMenuBtn");
+      if (drawer && drawer.classList.contains("is-open")) {
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        if (mBtn) {
+          mBtn.classList.remove("is-open");
+          mBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+      playIntro();
+    };
+
+    if (replayBtn) replayBtn.addEventListener("click", handleReplay);
+    const mobileReplayBtn = document.getElementById("mobileReplayIntroBtn");
+    if (mobileReplayBtn) mobileReplayBtn.addEventListener("click", handleReplay);
   }
 
   /* -------------------------------------------------------
@@ -563,6 +575,7 @@
         onComplete: () => {
           if (coverWrap) coverWrap.style.visibility = "hidden";
           isTransitioning = false;
+          if (hasScrollTrigger) ScrollTrigger.refresh();
           try {
             viewport.focus({ preventScroll: true });
           } catch {}
@@ -657,6 +670,7 @@
           if (edgePrevBtn) edgePrevBtn.setAttribute("aria-hidden", "true");
           if (edgeNextBtn) edgeNextBtn.setAttribute("aria-hidden", "true");
           isTransitioning = false;
+          if (hasScrollTrigger) ScrollTrigger.refresh();
         }
       });
 

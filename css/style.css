@@ -1,5 +1,5 @@
 /* =========================================================
-   XID AMOUNT — DARK MATTE EDITORIAL DESIGN SYSTEM (v8)
+   XID AMOUNT — DARK MATTE EDITORIAL DESIGN SYSTEM (v9 · Mobile Audit Fix)
    Typography: Helvetica Neue + Inter + JetBrains Mono
    Palette: Pure Black Opening (#000000) → Dark Matte (#070708)
             + Ivory White (#F4F5F4) + Muted Sage (#7E9A87)
@@ -635,9 +635,28 @@ img, svg {
   margin-inline: 0.06em;
 }
 
+.title-moniker-group {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .title-moniker {
   color: transparent;
   -webkit-text-stroke: 1.3px rgba(255, 255, 255, 0.9);
+}
+
+.mobile-replay-btn {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+  padding: 8px 14px;
+  margin-bottom: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(126, 154, 135, 0.4);
+  background: rgba(126, 154, 135, 0.08);
 }
 
 .hero-bottom-row {
@@ -1076,6 +1095,16 @@ img, svg {
 .works-section[data-state="cover"] .deck-footer-bar {
   opacity: 0;
   pointer-events: none;
+}
+
+.works-section[data-state="cover"] .deck-footer-bar {
+  max-height: 0;
+  margin-top: 0;
+  overflow: hidden;
+}
+
+.works-section[data-state="cover"] .deck-viewport {
+  height: clamp(390px, 52vh, 465px);
 }
 
 .works-section[data-state="cover"] .deck-stage {
@@ -2137,25 +2166,67 @@ kbd {
 }
 
 @media (max-width: 768px) {
-  .live-clock {
+  /* 1. Clean mobile header: hide clock & Replay Intro button (moved into drawer) */
+  .live-clock,
+  #replayIntroBtn {
     display: none;
   }
-  .deck-edge-arrow {
-    width: 40px;
-    height: 40px;
-    font-size: 1rem;
+
+  /* 2. Tighter editorial vertical rhythm on mobile (kill empty voids) */
+  .about-section,
+  .works-section {
+    padding: clamp(72px, 14vw, 96px) 0;
   }
-  .case-content-grid,
-  .case-gallery-grid,
-  .social-grid {
-    grid-template-columns: 1fr;
+  .contact-section {
+    padding: clamp(78px, 15vw, 108px) 0 clamp(60px, 12vw, 84px);
   }
-  .modal-category {
+
+  /* 3. Works Cover & Expanded Deck mobile framing */
+  .works-section[data-state="cover"] .deck-viewport {
+    height: clamp(360px, 48vh, 410px);
+  }
+  .works-section[data-state="expanded"] .deck-viewport {
+    height: clamp(400px, 54vh, 460px);
+  }
+  .works-cover-layer {
+    height: clamp(320px, 44vh, 375px);
+  }
+  .cover-index-list {
     display: none;
+  }
+
+  /* 4. Remove floating edge arrows on mobile (they overlapped active card) & duplicate CTA */
+  .deck-edge-arrow,
+  #openActiveFullBtn {
+    display: none !important;
+  }
+  .deck-nav-buttons {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .deck-pills {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  /* 5. Stronger mobile card scrim so text stays sharp over bright covers */
+  .project-layer {
+    width: min(520px, 88vw);
+    height: clamp(340px, 46vh, 395px);
+  }
+  .layer-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 8, 8, 0.72) 0%,
+      rgba(7, 8, 8, 0.22) 34%,
+      rgba(7, 8, 8, 0.78) 62%,
+      rgba(7, 8, 8, 0.98) 100%
+    );
   }
   .layer-bottom-content {
     flex-direction: column;
     align-items: flex-start;
+    gap: 12px;
   }
   .editorial-poster {
     padding: 48px 20px 156px;
@@ -2163,8 +2234,70 @@ kbd {
   .editorial-poster-frame {
     padding: 14px 16px;
   }
-  .cover-index-list {
+
+  /* 6. Case Study Modal mobile fixes: no ESC keycap, uncropped hero banner, roomy topbar */
+  .modal-topbar {
+    height: 58px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .modal-topbar-right {
+    gap: 6px;
+  }
+  .modal-topbar .btn-ghost-sm {
+    padding: 6px 10px;
+    font-size: 0.66rem;
+  }
+  .btn-close-modal {
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+  .btn-close-modal kbd,
+  .modal-category {
     display: none;
+  }
+  .case-hero-banner {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    max-height: none;
+  }
+  .case-hero-banner img {
+    object-fit: contain;
+    object-position: center center !important;
+    background: #0c0e0d;
+  }
+
+  /* 7. Always show Tap-to-Zoom hint on mobile (no hover state on touch screens) */
+  .case-gallery-caption::after {
+    content: 'Tap · Zoom ↗';
+    opacity: 0.85;
+    color: var(--accent-soft);
+  }
+
+  .case-content-grid,
+  .case-gallery-grid,
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none) {
+  .case-gallery-caption::after {
+    content: 'Tap · Zoom ↗';
+    opacity: 0.85;
+    color: var(--accent-soft);
+  }
+}
+
+@media (max-width: 480px) {
+  /* 8. Prevent label/value collision on narrow 360px-420px phones */
+  .profile-meta-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+  .profile-meta-value {
+    text-align: left;
   }
 }
 
