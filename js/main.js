@@ -1,5 +1,5 @@
 /* =========================================================
-   XID AMOUNT — MOTION & INTERACTION ENGINE (v9 — Mobile Audit Fix)
+   XID AMOUNT — MOTION & INTERACTION ENGINE (v12)
    ========================================================= */
 
 (() => {
@@ -213,55 +213,33 @@
   }
 
   /* -------------------------------------------------------
-     4. 01 · ABOUT (Portrait Entrance + Dim-to-Lit Bio + Focus Stack)
+     4. 01 · ABOUT (Full-Contrast Bio + Subtle Entrance)
      ------------------------------------------------------- */
   function initAbout() {
-    const textEl = document.getElementById("aboutStatement");
     const beam = document.getElementById("volumetricBeam");
     const portrait = document.getElementById("aboutPortrait");
-    if (!textEl) return;
-
-    const words = textEl.textContent.trim().split(/\s+/);
-    textEl.innerHTML = words
-      .map((word) => `<span class="about-word">${word}</span>`)
-      .join(" ");
-
-    const wordSpans = textEl.querySelectorAll(".about-word");
 
     if (prefersReducedMotion || !hasGSAP || !hasScrollTrigger) {
-      wordSpans.forEach((w) => (w.style.color = "#f4f5f4"));
       return;
     }
 
     if (portrait) {
       gsap.fromTo(
         portrait,
-        { y: 28, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.9,
+          duration: 0.8,
           ease: "expo.out",
           scrollTrigger: {
             trigger: portrait,
-            start: "top 86%",
+            start: "top 88%",
             once: true
           }
         }
       );
     }
-
-    gsap.to(wordSpans, {
-      color: "#f4f5f4",
-      stagger: 0.025,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#aboutStatement",
-        start: "top 92%",
-        end: "bottom 72%",
-        scrub: true
-      }
-    });
 
     gsap.fromTo(
       ".profile-meta-row",
@@ -283,10 +261,10 @@
     if (beam) {
       gsap.fromTo(
         beam,
-        { xPercent: -30, opacity: 0.4 },
+        { xPercent: -30, opacity: 0.35 },
         {
           xPercent: 90,
-          opacity: 1,
+          opacity: 0.85,
           ease: "none",
           scrollTrigger: {
             trigger: "#about",
@@ -300,16 +278,16 @@
 
     gsap.fromTo(
       ".focus-item",
-      { y: 18, opacity: 0 },
+      { y: 16, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 0.6,
+        duration: 0.55,
         stagger: 0.08,
         ease: "power3.out",
         scrollTrigger: {
           trigger: ".focus-stack",
-          start: "top 86%",
+          start: "top 88%",
           once: true
         }
       }
@@ -335,17 +313,17 @@
   }
 
   /* -------------------------------------------------------
-     5. 02 · SELECTED WORKS (Cinematic Cover -> In-Place 3D Unfold)
+     5. 02 · SELECTED WORKS (Instant Split-Card Grid + Case Modal)
      ------------------------------------------------------- */
-  function buildVisualHTML(proj) {
+  function buildVisualHTML(proj, eager = false) {
     if (proj.image) {
       const pos = proj.imagePosition || "center center";
-      return `<img src="${proj.image}" alt="${proj.title}" loading="lazy" style="object-position: ${pos};" />`;
+      const loadingAttr = eager ? ' decoding="async"' : ' loading="lazy" decoding="async"';
+      return `<img src="${proj.image}" alt="${proj.title}"${loadingAttr} style="object-position: ${pos};" />`;
     }
     const p = proj.poster;
     return `
       <div class="editorial-poster">
-        <div class="editorial-poster-glow" style="background: ${p.glow};"></div>
         <div class="editorial-poster-frame">
           <span class="poster-kicker">${p.kicker}</span>
           <div class="poster-display">${p.display}</div>
@@ -356,482 +334,59 @@
   }
 
   function initWorksArchive() {
-    const worksSection = document.getElementById("works");
-    const stage = document.getElementById("deckStage");
-    const viewport = document.getElementById("deckViewport");
-    const coverWrap = document.getElementById("worksCoverWrap");
-    const coverLayer = document.getElementById("worksCoverLayer");
-    const sageAura = document.getElementById("deckSageAura");
-    const topControls = document.getElementById("deckTopControls");
-    const footerBar = document.getElementById("deckFooterBar");
-    const pillsWrap = document.getElementById("deckPills");
-    const counterEl = document.getElementById("deckCounter");
-    const prevBtn = document.getElementById("deckPrevBtn");
-    const nextBtn = document.getElementById("deckNextBtn");
-    const collapseBtn = document.getElementById("deckCollapseBtn");
-    const edgePrevBtn = document.getElementById("deckEdgePrev");
-    const edgeNextBtn = document.getElementById("deckEdgeNext");
-    const openFullBtn = document.getElementById("openActiveFullBtn");
+    const grid = document.getElementById("worksGrid");
+    if (!grid || !projects.length) return;
 
-    if (!stage || !projects.length || !worksSection) return;
-
-    let activeIndex = 0;
-    let isExpanded = false;
-    let isTransitioning = false;
-    let didDrag = false;
     const total = projects.length;
+    grid.innerHTML = "";
 
-    stage.innerHTML = "";
-    pillsWrap.innerHTML = "";
-
-    const layerEls = projects.map((proj, idx) => {
+    projects.forEach((proj, idx) => {
       const card = document.createElement("article");
-      card.className = "project-layer";
+      card.className = "work-card";
       card.dataset.index = String(idx);
-      card.setAttribute("role", "button");
       card.setAttribute("tabindex", "0");
-      card.setAttribute("aria-label", `${proj.title} — klik untuk pilih atau buka detail`);
+      card.setAttribute("aria-label", `${proj.title} — buka detail studi kasus`);
 
       card.innerHTML = `
-        <div class="layer-artboard">${buildVisualHTML(proj)}</div>
-        <div class="layer-scrim"></div>
-        <div class="layer-top-bar">
-          <span class="layer-num">${proj.index} · ${proj.status}</span>
-          <span class="layer-year">${proj.year}</span>
+        <div class="work-card-media">
+          ${buildVisualHTML(proj)}
+          <span class="work-card-index">${proj.index}</span>
         </div>
-        <div class="layer-bottom-content">
-          <div>
-            <span class="layer-meta-category">${proj.category}</span>
-            <h3 class="layer-title">${proj.title}</h3>
-            <p class="layer-tagline">${proj.tagline}</p>
+        <div class="work-card-body">
+          <span class="work-card-category">${proj.category}</span>
+          <h3 class="work-card-title">${proj.title}</h3>
+          <p class="work-card-desc">${proj.tagline}</p>
+          <div class="work-card-footer">
+            <span class="work-card-year">${proj.year}</span>
+            <button type="button" class="work-card-cta">
+              <span>Buka Detail</span>
+              <span aria-hidden="true">↗</span>
+            </button>
           </div>
-          <span class="layer-open-chip">Buka Detail ↗</span>
         </div>
       `;
 
+      const ctaBtn = card.querySelector(".work-card-cta");
+      if (ctaBtn) {
+        ctaBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openFullModal(idx);
+        });
+      }
+
       card.addEventListener("click", () => {
-        if (!isExpanded || didDrag) return;
-        if (idx === activeIndex) openFullModal(idx);
-        else goToLayer(idx);
+        openFullModal(idx);
       });
 
       card.addEventListener("keydown", (e) => {
-        if (!isExpanded) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
-          if (idx === activeIndex) openFullModal(idx);
-          else goToLayer(idx);
+          openFullModal(idx);
         }
       });
 
-      stage.appendChild(card);
-
-      const pill = document.createElement("button");
-      pill.type = "button";
-      pill.className = "deck-pill";
-      pill.setAttribute("role", "tab");
-      pill.textContent = `${proj.index} · ${proj.shortLabel || proj.title.split(" ")[0]}`;
-      pill.addEventListener("click", () => {
-        if (isExpanded) goToLayer(idx);
-      });
-      pillsWrap.appendChild(pill);
-
-      return card;
+      grid.appendChild(card);
     });
-
-    const pillEls = Array.from(pillsWrap.querySelectorAll(".deck-pill"));
-
-    function getSignedOffset(index, current) {
-      let diff = index - current;
-      const half = Math.floor(total / 2);
-      if (diff > half) diff -= total;
-      if (diff < -half) diff += total;
-      return diff;
-    }
-
-    function getLayerTargetProps(idx) {
-      const isCompact = window.innerWidth < 768;
-      const spacingX = isCompact ? 135 : Math.min(315, window.innerWidth * 0.25);
-      const offset = getSignedOffset(idx, activeIndex);
-      const abs = Math.abs(offset);
-      const isActive = offset === 0;
-
-      return {
-        isActive,
-        zIndex: 20 - abs * 4,
-        xPercent: -50,
-        yPercent: -50,
-        x: offset * spacingX,
-        y: 0,
-        z: -abs * 155,
-        scale: isActive ? 1 : 0.82,
-        rotateY: offset * (isCompact ? -10 : -14),
-        opacity: isActive ? 1 : 0.62
-      };
-    }
-
-    function updateIndicators() {
-      pillEls.forEach((p, idx) => {
-        const active = idx === activeIndex;
-        p.classList.toggle("is-active", active);
-        p.setAttribute("aria-selected", String(active));
-      });
-
-      if (counterEl) {
-        counterEl.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-      }
-    }
-
-    function setDeckStackedHidden() {
-      layerEls.forEach((el, idx) => {
-        const offset = getSignedOffset(idx, activeIndex);
-        const abs = Math.abs(offset);
-        el.classList.toggle("is-active", offset === 0);
-        el.style.zIndex = String(20 - abs * 4);
-        if (hasGSAP) {
-          gsap.set(el, {
-            xPercent: -50,
-            yPercent: -50,
-            x: 0,
-            y: 12,
-            z: -180,
-            scale: 0.86,
-            rotateY: 0,
-            opacity: 0
-          });
-        } else {
-          el.style.transform = "translate(-50%, -50%) scale(0.86)";
-          el.style.opacity = "0";
-        }
-      });
-      updateIndicators();
-    }
-
-    function layoutLayers(animate = true) {
-      if (!isExpanded) return;
-
-      layerEls.forEach((el, idx) => {
-        const t = getLayerTargetProps(idx);
-        el.classList.toggle("is-active", t.isActive);
-        el.style.zIndex = String(t.zIndex);
-
-        const props = {
-          xPercent: t.xPercent,
-          yPercent: t.yPercent,
-          x: t.x,
-          y: t.y,
-          z: t.z,
-          scale: t.scale,
-          rotateY: t.rotateY,
-          opacity: t.opacity
-        };
-
-        if (hasGSAP && !prefersReducedMotion) {
-          if (animate) {
-            gsap.to(el, { ...props, duration: 0.72, ease: "expo.out", overwrite: "auto" });
-          } else {
-            gsap.set(el, props);
-          }
-        } else {
-          el.style.transform = `translate(-50%, -50%) translate3d(${t.x}px, 0, ${t.z}px) scale(${t.scale}) rotateY(${t.rotateY}deg)`;
-          el.style.opacity = String(t.opacity);
-        }
-      });
-
-      updateIndicators();
-    }
-
-    function goToLayer(nextIdx) {
-      activeIndex = ((nextIdx % total) + total) % total;
-      layoutLayers(true);
-    }
-
-    /* Cinematic In-Place Unfold (Option B) */
-    function unfoldWorksDeck() {
-      if (isExpanded || isTransitioning) return;
-      isTransitioning = true;
-      isExpanded = true;
-      worksSection.dataset.state = "expanded";
-
-      stage.setAttribute("aria-hidden", "false");
-      if (topControls) topControls.setAttribute("aria-hidden", "false");
-      if (footerBar) footerBar.setAttribute("aria-hidden", "false");
-      if (edgePrevBtn) edgePrevBtn.setAttribute("aria-hidden", "false");
-      if (edgeNextBtn) edgeNextBtn.setAttribute("aria-hidden", "false");
-
-      const revealControls = [topControls, footerBar, edgePrevBtn, edgeNextBtn].filter(Boolean);
-
-      if (!hasGSAP || prefersReducedMotion) {
-        if (coverWrap) coverWrap.style.display = "none";
-        revealControls.forEach((el) => {
-          el.style.opacity = "1";
-        });
-        layoutLayers(false);
-        isTransitioning = false;
-        return;
-      }
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          if (coverWrap) coverWrap.style.visibility = "hidden";
-          isTransitioning = false;
-          if (hasScrollTrigger) ScrollTrigger.refresh();
-          try {
-            viewport.focus({ preventScroll: true });
-          } catch {}
-        }
-      });
-
-      // 1. Cover layer lifts and dissolves cinematically
-      tl.to(coverLayer, {
-        scale: 1.045,
-        y: -14,
-        opacity: 0,
-        duration: 0.44,
-        ease: "power3.inOut"
-      });
-
-      // 2. Ambient sage glow breathes outward
-      if (sageAura) {
-        tl.to(
-          sageAura,
-          { scale: 1.12, opacity: 1, duration: 0.85, ease: "expo.out" },
-          "<0.05"
-        );
-      }
-
-      // 3. The 3 project cards bloom smoothly from center outward into 3D triptych
-      layerEls.forEach((el, idx) => {
-        const t = getLayerTargetProps(idx);
-        el.classList.toggle("is-active", t.isActive);
-        el.style.zIndex = String(t.zIndex);
-        const delayOffset = t.isActive ? 0 : 0.09;
-
-        tl.to(
-          el,
-          {
-            xPercent: t.xPercent,
-            yPercent: t.yPercent,
-            x: t.x,
-            y: t.y,
-            z: t.z,
-            scale: t.scale,
-            rotateY: t.rotateY,
-            opacity: t.opacity,
-            duration: 0.92,
-            ease: "expo.out"
-          },
-          0.18 + delayOffset
-        );
-      });
-
-      // 4. Controls & bottom pills glide in smoothly
-      tl.fromTo(
-        revealControls,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.55, stagger: 0.05, ease: "power3.out" },
-        0.42
-      );
-
-      updateIndicators();
-    }
-
-    /* Smooth Fold Back to Cover (if user clicks "← Cover") */
-    function collapseWorksDeck() {
-      if (!isExpanded || isTransitioning) return;
-      isTransitioning = true;
-      isExpanded = false;
-
-      const revealControls = [topControls, footerBar, edgePrevBtn, edgeNextBtn].filter(Boolean);
-
-      if (!hasGSAP || prefersReducedMotion) {
-        worksSection.dataset.state = "cover";
-        if (coverWrap) {
-          coverWrap.style.display = "";
-          coverWrap.style.visibility = "visible";
-        }
-        if (coverLayer) {
-          coverLayer.style.opacity = "1";
-          coverLayer.style.transform = "";
-        }
-        setDeckStackedHidden();
-        isTransitioning = false;
-        return;
-      }
-
-      if (coverWrap) coverWrap.style.visibility = "visible";
-
-      const tl = gsap.timeline({
-        onComplete: () => {
-          worksSection.dataset.state = "cover";
-          stage.setAttribute("aria-hidden", "true");
-          if (topControls) topControls.setAttribute("aria-hidden", "true");
-          if (footerBar) footerBar.setAttribute("aria-hidden", "true");
-          if (edgePrevBtn) edgePrevBtn.setAttribute("aria-hidden", "true");
-          if (edgeNextBtn) edgeNextBtn.setAttribute("aria-hidden", "true");
-          isTransitioning = false;
-          if (hasScrollTrigger) ScrollTrigger.refresh();
-        }
-      });
-
-      tl.to(revealControls, {
-        opacity: 0,
-        y: 8,
-        duration: 0.3,
-        ease: "power2.in"
-      });
-
-      tl.to(
-        layerEls,
-        {
-          x: 0,
-          y: 12,
-          z: -180,
-          scale: 0.86,
-          rotateY: 0,
-          opacity: 0,
-          duration: 0.52,
-          ease: "power3.inOut"
-        },
-        0.04
-      );
-
-      if (sageAura) {
-        tl.to(sageAura, { scale: 1, duration: 0.6, ease: "power2.out" }, 0.1);
-      }
-
-      tl.fromTo(
-        coverLayer,
-        { scale: 0.96, y: 12, opacity: 0 },
-        { scale: 1, y: 0, opacity: 1, duration: 0.58, ease: "expo.out", clearProps: "transform" },
-        0.26
-      );
-    }
-
-    // Cover interactions: click, Enter/Space, subtle cursor spotlight, scroll entrance
-    if (coverLayer) {
-      coverLayer.addEventListener("pointermove", (e) => {
-        const rect = coverLayer.getBoundingClientRect();
-        coverLayer.style.setProperty("--cx", `${e.clientX - rect.left}px`);
-        coverLayer.style.setProperty("--cy", `${e.clientY - rect.top}px`);
-      });
-
-      coverLayer.addEventListener("click", unfoldWorksDeck);
-      coverLayer.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          unfoldWorksDeck();
-        }
-      });
-
-      if (hasGSAP && hasScrollTrigger && !prefersReducedMotion) {
-        gsap.fromTo(
-          coverLayer,
-          { y: 28, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.85,
-            ease: "expo.out",
-            clearProps: "transform",
-            scrollTrigger: {
-              trigger: coverLayer,
-              start: "top 86%",
-              once: true
-            }
-          }
-        );
-      }
-    }
-
-    if (collapseBtn) collapseBtn.addEventListener("click", collapseWorksDeck);
-    if (prevBtn) prevBtn.addEventListener("click", () => isExpanded && goToLayer(activeIndex - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => isExpanded && goToLayer(activeIndex + 1));
-    if (edgePrevBtn) {
-      edgePrevBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (isExpanded) goToLayer(activeIndex - 1);
-      });
-    }
-    if (edgeNextBtn) {
-      edgeNextBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (isExpanded) goToLayer(activeIndex + 1);
-      });
-    }
-    if (openFullBtn) openFullBtn.addEventListener("click", () => isExpanded && openFullModal(activeIndex));
-
-    // Trackpad 2-finger horizontal swipe (active only after unfold)
-    let wheelCooldown = false;
-    viewport.addEventListener(
-      "wheel",
-      (e) => {
-        if (!isExpanded) return;
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 22) {
-          e.preventDefault();
-          if (wheelCooldown) return;
-          wheelCooldown = true;
-          if (e.deltaX > 0) goToLayer(activeIndex + 1);
-          else goToLayer(activeIndex - 1);
-          setTimeout(() => {
-            wheelCooldown = false;
-          }, 420);
-        }
-      },
-      { passive: false }
-    );
-
-    // Drag / Touch swipe (active only after unfold)
-    let startX = 0;
-    let isDragging = false;
-
-    viewport.addEventListener("pointerdown", (e) => {
-      if (!isExpanded || e.target.closest(".deck-edge-arrow")) return;
-      startX = e.clientX;
-      isDragging = true;
-      didDrag = false;
-    });
-
-    viewport.addEventListener("pointerup", (e) => {
-      if (!isExpanded || !isDragging) return;
-      isDragging = false;
-      const delta = e.clientX - startX;
-      if (Math.abs(delta) > 45) {
-        didDrag = true;
-        if (delta < 0) goToLayer(activeIndex + 1);
-        else goToLayer(activeIndex - 1);
-        setTimeout(() => {
-          didDrag = false;
-        }, 80);
-      }
-    });
-
-    viewport.addEventListener("pointercancel", () => {
-      isDragging = false;
-      didDrag = false;
-    });
-
-    // Keyboard navigation
-    viewport.addEventListener("keydown", (e) => {
-      if (!isExpanded) return;
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        goToLayer(activeIndex + 1);
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        goToLayer(activeIndex - 1);
-      } else if (e.key === "Enter") {
-        e.preventDefault();
-        openFullModal(activeIndex);
-      }
-    });
-
-    window.addEventListener("resize", () => {
-      if (isExpanded) layoutLayers(false);
-    });
-
-    // Initialize in calm Cover state
-    setDeckStackedHidden();
 
     /* -----------------------------------------------------
        FULL-VIEWPORT CASE STUDY MODAL (With Optional Gallery)
@@ -855,20 +410,52 @@
       modalIndexEl.textContent = `${p.index} / ${String(total).padStart(2, "0")}`;
       modalCatEl.textContent = p.category;
 
+      const hasStructuredCase = Array.isArray(p.caseStudy) && p.caseStudy.length > 0;
+      const caseContentHTML = hasStructuredCase
+        ? `
+          <div class="case-study-stack">
+            ${p.caseStudy
+              .map(
+                (section) => `
+                <section class="case-study-card">
+                  <h3>${section.heading}</h3>
+                  <p>${section.body}</p>
+                </section>`
+              )
+              .join("")}
+          </div>`
+        : `
+          <div class="case-content-grid">
+            <div class="case-block">
+              <h3>01 · CHALLENGE</h3>
+              <p>${p.challenge}</p>
+            </div>
+            <div class="case-block">
+              <h3>02 · APPROACH</h3>
+              <p>${p.approach}</p>
+            </div>
+          </div>`;
+
+      const galleryIndexNum = hasStructuredCase
+        ? String(p.caseStudy.length + 1).padStart(2, "0")
+        : "03";
       const galleryLayoutClass = p.galleryLayout ? `case-gallery-grid--${p.galleryLayout}` : "";
       const galleryHTML =
         Array.isArray(p.gallery) && p.gallery.length
           ? `
           <div class="case-gallery-section">
-            <h3 class="case-gallery-heading">03 · VISUAL SHOWCASE</h3>
+            <h3 class="case-gallery-heading">${galleryIndexNum} · VISUAL SHOWCASE</h3>
             <div class="case-gallery-grid ${galleryLayoutClass}">
               ${p.gallery
                 .map(
-                  (item) => `
-                  <figure class="case-gallery-item" data-zoom-src="${item.src}" data-zoom-caption="${item.caption || p.title}">
-                    <img src="${item.src}" alt="${item.caption || p.title}" loading="lazy" />
+                  (item) => {
+                    const spanClass = item.span ? ` case-gallery-item--${item.span}` : "";
+                    return `
+                  <figure class="case-gallery-item${spanClass}" data-zoom-src="${item.src}" data-zoom-caption="${item.caption || p.title}">
+                    <img src="${item.src}" alt="${item.caption || p.title}" decoding="async" />
                     ${item.caption ? `<figcaption class="case-gallery-caption">${item.caption}</figcaption>` : ""}
-                  </figure>`
+                  </figure>`;
+                  }
                 )
                 .join("")}
             </div>
@@ -896,7 +483,7 @@
 
       modalBody.innerHTML = `
         <div class="case-wrapper">
-          <div class="case-hero-banner">${buildVisualHTML(p)}</div>
+          <div class="case-hero-banner">${buildVisualHTML(p, true)}</div>
           <h2 class="case-title" id="modalProjectTitle">${p.title}</h2>
           <p class="case-lead">${p.tagline}</p>
 
@@ -919,16 +506,7 @@
             </div>
           </div>
 
-          <div class="case-content-grid">
-            <div class="case-block">
-              <h3>01 · CHALLENGE</h3>
-              <p>${p.challenge}</p>
-            </div>
-            <div class="case-block">
-              <h3>02 · APPROACH</h3>
-              <p>${p.approach}</p>
-            </div>
-          </div>
+          ${caseContentHTML}
 
           ${galleryHTML}
 
@@ -951,11 +529,6 @@
           openLightbox(fig.dataset.zoomSrc, fig.dataset.zoomCaption);
         });
       });
-
-      if (activeIndex !== modalCurrentIdx) {
-        activeIndex = modalCurrentIdx;
-        layoutLayers(false);
-      }
     }
 
     // Gallery Lightbox controls
@@ -966,15 +539,23 @@
     const lightboxFigure = document.getElementById("lightboxFigure");
 
     function openLightbox(src, caption) {
-      if (!lightbox || !lightboxImg) return;
-      lightboxImg.src = src;
+      if (!lightbox || !lightboxImg || !src) return;
+      if (hasGSAP) {
+        gsap.killTweensOf([lightbox, lightboxImg]);
+      }
+      lightboxImg.removeAttribute("src");
       lightboxImg.alt = caption || "";
+      lightboxImg.src = src;
       if (lightboxCaption) lightboxCaption.textContent = caption || "";
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");
       if (hasGSAP && !prefersReducedMotion) {
         gsap.fromTo(lightbox, { opacity: 0 }, { opacity: 1, duration: 0.22, ease: "power2.out" });
-        gsap.fromTo(lightboxImg, { scale: 0.94 }, { scale: 1, duration: 0.34, ease: "expo.out" });
+        gsap.fromTo(lightboxImg, { scale: 0.94, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.34, ease: "expo.out" });
+      } else {
+        lightbox.style.opacity = "1";
+        lightboxImg.style.opacity = "1";
+        lightboxImg.style.transform = "none";
       }
     }
 
@@ -983,8 +564,10 @@
       const done = () => {
         lightbox.classList.remove("is-open");
         lightbox.setAttribute("aria-hidden", "true");
+        if (lightboxImg) lightboxImg.removeAttribute("src");
       };
       if (hasGSAP && !prefersReducedMotion) {
+        gsap.killTweensOf([lightbox, lightboxImg]);
         gsap.to(lightbox, { opacity: 0, duration: 0.18, ease: "power2.in", onComplete: done });
       } else {
         done();
@@ -1005,6 +588,7 @@
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
       document.documentElement.classList.add("is-modal-open");
+      modalBody.scrollTop = 0;
 
       if (hasGSAP && !prefersReducedMotion) {
         gsap.fromTo(modal, { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" });

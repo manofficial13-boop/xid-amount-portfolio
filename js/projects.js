@@ -1,7 +1,7 @@
 /* =========================================================
-   XID AMOUNT — SELECTED WORKS DATA (v8 — Real Project Assets)
+   XID AMOUNT — SELECTED WORKS DATA (v12 — Dark Matte Editorial)
    Tips update mandiri:
-   - Ganti `image` untuk ubah cover kartu 3D & banner atas.
+   - Ganti `image` untuk ubah preview split-card & banner atas modal.
    - Tambah objek `{ src: "assets/...", caption: "..." }` di `gallery`
      untuk nambah foto di halaman Detail Proyek.
    ========================================================= */
@@ -34,6 +34,20 @@ window.XID_PROJECTS = [
       sub: "PRESS · AWUR POUCH · AWUR BOX · LIVE COMMERCE",
       glow: "radial-gradient(circle at 75% 22%, rgba(126, 154, 135, 0.34), transparent 62%)"
     },
+    caseStudy: [
+      {
+        heading: "01 / Masalah Visual Awal",
+        body: "Produk dendeng ayam produksi Bandung ini sebelumnya belum memiliki sistem identitas yang seragam di kanal jualan online. Tampilan produk, foto varian, dan informasi katalog belum cukup rapi untuk membangun kepercayaan pembeli baru, sementara alur pemesanan ritel dan grosir masih bercampur sehingga kurang efisien."
+      },
+      {
+        heading: "02 / Keputusan Sistem Identitas (Logo KM, Foto Studio & Katalog)",
+        body: "Menyusun monogram KM yang bersih dan mudah dikenali pada label maupun profil toko, lalu menyeragamkan katalog 4 varian utama (Press Original, Awur Pouch, Awur Box, dan Awur Cup). Seluruh foto produk diproduksi secara konsisten dengan setup meja putih studio dan lensa fix agar tekstur produk tampil jelas, jujur, dan siap pakai lintas marketplace."
+      },
+      {
+        heading: "03 / Hasil Akhir (Web & Aset Jualan)",
+        body: "Menghasilkan halaman web katalog resmi yang rapi sebagai pusat informasi brand serta paket aset visual jualan untuk Tokopedia, Shopee, dan konten pendek/TikTok Live. Alur checkout kini terpisah jelas: pembelian ritel diarahkan ke marketplace agar hemat ongkir, sedangkan WhatsApp difokuskan untuk pemesanan grosir."
+      }
+    ],
     challenge:
       "Menghadirkan produk kuliner dendeng ayam produksi Bandung dengan tampilan yang lebih rapi, modern, dan terpercaya bagi pembeli online—sekaligus menata alur checkout ritel agar lebih efisien tanpa tergerus biaya kirim.",
     approach:
@@ -67,8 +81,8 @@ window.XID_PROJECTS = [
     imagePosition: "center top",
     galleryLayout: "grid-2-portrait",
     gallery: [
-      { src: "assets/xid-design-reel03.jpg", caption: "Reel 03 · Dark Mode Not #000000 (Dark Matte System)" },
-      { src: "assets/xid-design-reel02.jpg", caption: "Reel 02 · Eye Flow 01 → 02 → 03 (Visual Hierarchy)" }
+      { src: "assets/reel03-cover-4x5.jpg", caption: "Reel 03 · Dark Mode Not #000000 (Dark Matte System)" },
+      { src: "assets/reel02-cover-4x5.jpg", caption: "Reel 02 · Eye Flow 01 → 02 → 03 (Visual Hierarchy)" }
     ],
     poster: {
       kicker: "INSTAGRAM PORTFOLIO · 4:5",
@@ -104,10 +118,14 @@ window.XID_PROJECTS = [
     status: "Archive Project",
     image: "assets/xid-shorts-cover.jpg",
     imagePosition: "center top",
-    galleryLayout: "stack-wide",
+    galleryLayout: "grid-2-shorts",
     gallery: [
-      { src: "assets/xid-shorts-batch-1.jpg", caption: "Batch 01 · R9 vs Mbappé, Bale vs Tyreek Hill, Haaland vs Roberto Carlos" },
-      { src: "assets/xid-shorts-batch-2.jpg", caption: "Batch 02 · CR7 vs NBA, Messi vs Ronaldo, Mbappé vs Usain Bolt" }
+      { src: "assets/thumbnail-v5.jpg", caption: "01 · Biomechanics Lab — CR7 vs NBA Players (9:16)", span: "portrait" },
+      { src: "assets/thumbnail-v6.jpg", caption: "02 · Ballistics Lab — Haaland vs Roberto Carlos (9:16)", span: "portrait" },
+      { src: "assets/thumbnail-v7.jpg", caption: "03 · Neuro-Reflex Lab — Mbappé vs Prime Ronaldinho (9:16)", span: "portrait" },
+      { src: "assets/thumbnail-v8.jpg", caption: "04 · Speed Telemetry Lab — Tyreek Hill vs Gareth Bale (9:16)", span: "portrait" },
+      { src: "assets/xid-shorts-batch-1.jpg", caption: "05 · Arsip Batch 01 — R9 vs Mbappé, Bale vs Tyreek Hill, Haaland vs Roberto Carlos", span: "wide" },
+      { src: "assets/xid-shorts-batch-2.jpg", caption: "06 · Arsip Batch 02 — CR7 vs NBA, Messi vs Ronaldo, Mbappé vs Usain Bolt", span: "wide" }
     ],
     poster: {
       kicker: "YOUTUBE SHORTS · 9:16",
