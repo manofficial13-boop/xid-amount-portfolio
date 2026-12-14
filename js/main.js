@@ -358,13 +358,23 @@
           <p class="work-card-desc">${proj.tagline}</p>
           <div class="work-card-footer">
             <span class="work-card-year">${proj.year}</span>
-            <button type="button" class="work-card-cta">
-              <span>Buka Detail</span>
-              <span aria-hidden="true">↗</span>
-            </button>
+            <div class="work-card-actions">
+              ${proj.liveDemoUrl ? `<a href="${proj.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="work-card-demo" aria-label="Buka Live Demo ${proj.title}"><span>Live Demo</span><span aria-hidden="true">↗</span></a>` : ""}
+              <button type="button" class="work-card-cta">
+                <span>Buka Detail</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </div>
           </div>
         </div>
       `;
+
+      const demoLink = card.querySelector(".work-card-demo");
+      if (demoLink) {
+        demoLink.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+      }
 
       const ctaBtn = card.querySelector(".work-card-cta");
       if (ctaBtn) {
@@ -379,6 +389,7 @@
       });
 
       card.addEventListener("keydown", (e) => {
+        if (e.target.closest("a, button")) return;
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
           openFullModal(idx);
@@ -436,9 +447,30 @@
             </div>
           </div>`;
 
-      const galleryIndexNum = hasStructuredCase
-        ? String(p.caseStudy.length + 1).padStart(2, "0")
-        : "03";
+      const baseSectionCount = hasStructuredCase ? p.caseStudy.length : 2;
+      const hasHighlights = Array.isArray(p.highlights) && p.highlights.length > 0;
+      const highlightsIndexNum = String(baseSectionCount + 1).padStart(2, "0");
+      const highlightsHTML = hasHighlights
+        ? `
+          <div class="case-highlights-section">
+            <h3 class="case-highlights-heading">${highlightsIndexNum} · HIGHLIGHTS</h3>
+            <ol class="case-highlights-list">
+              ${p.highlights
+                .map(
+                  (item, i) => `
+                  <li class="case-highlight-item">
+                    <span class="case-highlight-num">${String(i + 1).padStart(2, "0")}</span>
+                    <span class="case-highlight-text">${item}</span>
+                  </li>`
+                )
+                .join("")}
+            </ol>
+          </div>`
+        : "";
+
+      const galleryIndexNum = String(
+        baseSectionCount + (hasHighlights ? 1 : 0) + 1
+      ).padStart(2, "0");
       const galleryLayoutClass = p.galleryLayout ? `case-gallery-grid--${p.galleryLayout}` : "";
       const galleryHTML =
         Array.isArray(p.gallery) && p.gallery.length
@@ -497,7 +529,7 @@
               <span class="case-meta-val">${p.client}</span>
             </div>
             <div>
-              <span class="case-meta-label">TOOLS</span>
+              <span class="case-meta-label">${p.toolsLabel || "TOOLS"}</span>
               <span class="case-meta-val">${p.tools}</span>
             </div>
             <div>
@@ -507,6 +539,8 @@
           </div>
 
           ${caseContentHTML}
+
+          ${highlightsHTML}
 
           ${galleryHTML}
 

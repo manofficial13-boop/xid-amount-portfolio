@@ -1029,8 +1029,8 @@ img, svg {
 
 .works-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2.2vw, 24px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 28px);
   align-items: stretch;
 }
 
@@ -1133,7 +1133,8 @@ img, svg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px 12px;
 }
 
 .work-card-year {
@@ -1141,6 +1142,39 @@ img, svg {
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   color: #8A8A8E;
+  flex-shrink: 0;
+}
+
+.work-card-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.work-card-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: transparent;
+  border: 1px solid #2E2E36;
+  color: #8A8A8E;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.work-card-demo:hover,
+.work-card-demo:focus-visible {
+  background: #1B1B20;
+  border-color: #8A8A8E;
+  color: #F4F4F2;
+  outline: none;
 }
 
 .work-card-cta {
@@ -1154,6 +1188,8 @@ img, svg {
   color: #F4F4F2;
   font-size: 0.8rem;
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
@@ -1460,6 +1496,54 @@ kbd {
   color: #8A8A8E;
   font-size: 0.96rem;
   line-height: 1.75;
+}
+
+/* Optional Key Highlights Block inside Case Study Modal */
+.case-highlights-section {
+  margin-bottom: 36px;
+}
+
+.case-highlights-heading {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.case-highlights-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.case-highlight-item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 15px 18px;
+  border-radius: var(--radius-md);
+  background: #141418;
+  border: 1px solid #1E1E22;
+  min-width: 0;
+}
+
+.case-highlight-num {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  color: var(--status-dot);
+  flex-shrink: 0;
+}
+
+.case-highlight-text {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 /* Optional Project Gallery Grid (renders automatically when gallery[] has items) */
@@ -2035,6 +2119,15 @@ kbd {
   }
   .case-study-card {
     padding: 18px 18px;
+  }
+  .work-card-demo,
+  .work-card-cta {
+    padding: 8px 12px;
+    font-size: 0.76rem;
+  }
+  .case-highlight-item {
+    padding: 13px 15px;
+    gap: 11px;
   }
 }
 

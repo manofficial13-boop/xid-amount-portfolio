@@ -8,8 +8,50 @@
 
 window.XID_PROJECTS = [
   {
-    id: "dendeng-karya-mandiri",
+    id: "koma-grooming",
     index: "01",
+    shortLabel: "Koma Grooming",
+    year: "2026",
+    category: "Interactive Booking System",
+    title: "KOMA GROOMING — Studio Booking",
+    tagline: "Sistem reservasi mandiri 3 langkah untuk studio grooming modern. Memangkas antrean chat admin WhatsApp lewat kalkulasi durasi otomatis dan tiket booking instan.",
+    role: "UI/UX & Frontend Developer",
+    client: "Koma Grooming Studio",
+    toolsLabel: "TECH STACK",
+    tools: "React, TypeScript, Tailwind CSS",
+    status: "Live Demo",
+    image: "assets/koma-grooming-thumb.png",
+    imagePosition: "center top",
+    liveDemoUrl: "https://koma-grooming.netlify.app",
+    poster: {
+      kicker: "INTERACTIVE BOOKING SYSTEM · 2026",
+      display: "KOMA GROOMING",
+      sub: "REACT · TYPESCRIPT · TAILWIND CSS",
+      glow: "radial-gradient(circle at 75% 22%, rgba(126, 154, 135, 0.34), transparent 62%)"
+    },
+    challenge:
+      "Studio grooming sering kewalahan melayani chat manual WhatsApp yang berulang untuk menanyakan slot kosong, estimasi durasi layanan, dan total harga—memicu antrean balasan panjang serta risiko bentrok jadwal.",
+    approach:
+      "Merancang sistem reservasi mandiri 3 langkah untuk studio grooming modern dengan kalkulasi durasi dan harga multi-layanan otomatis, penjagaan slot jadwal anti-bentrok, hingga pembuatan tiket booking WhatsApp terformat instan.",
+    highlights: [
+      "Multi-service auto duration & price calculator",
+      "Anti-bentrok slot jadwal & auto-reset",
+      "Instant formatted WhatsApp Booking Pass"
+    ],
+    deliverables: [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "3-Step Self-Booking Flow",
+      "WhatsApp Booking Pass"
+    ],
+    links: [
+      { label: "Live Demo", url: "https://koma-grooming.netlify.app" }
+    ]
+  },
+  {
+    id: "dendeng-karya-mandiri",
+    index: "02",
     shortLabel: "Dendeng KM",
     year: "2026",
     category: "Brand & E-Commerce",
@@ -67,7 +109,7 @@ window.XID_PROJECTS = [
   },
   {
     id: "xid-design",
-    index: "02",
+    index: "03",
     shortLabel: "Xid Design",
     year: "2026",
     category: "Visual Design Archive",
@@ -106,7 +148,7 @@ window.XID_PROJECTS = [
   },
   {
     id: "xid-amount-football-telemetry",
-    index: "03",
+    index: "04",
     shortLabel: "Xid Amount",
     year: "2026",
     category: "Motion & Visual Storytelling",
