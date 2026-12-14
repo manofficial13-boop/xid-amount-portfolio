@@ -1157,23 +1157,23 @@ img, svg {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 14px;
+  padding: 9px 15px;
   border-radius: 999px;
-  background: transparent;
-  border: 1px solid #2E2E36;
-  color: #8A8A8E;
+  background: #F4F4F2;
+  border: 1px solid #F4F4F2;
+  color: #070708;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out-expo);
 }
 
 .work-card-demo:hover,
 .work-card-demo:focus-visible {
-  background: #1B1B20;
-  border-color: #8A8A8E;
-  color: #F4F4F2;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #070708;
   outline: none;
 }
 
@@ -1198,6 +1198,28 @@ img, svg {
   background: #F4F4F2;
   border-color: #F4F4F2;
   color: #0E0E10;
+}
+
+/* On cards with a primary Live Demo CTA, keep Buka Detail visibly secondary dark */
+.work-card--has-demo .work-card-cta {
+  background: #0E0E10;
+  border-color: #2E2E36;
+  color: #C8C8CC;
+  font-weight: 500;
+}
+
+.work-card--has-demo:hover .work-card-cta {
+  background: #1B1B20;
+  border-color: #3E3E48;
+  color: #F4F4F2;
+}
+
+.work-card--has-demo .work-card-cta:hover,
+.work-card--has-demo .work-card-cta:focus-visible {
+  background: #23232A;
+  border-color: #8A8A8E;
+  color: #FFFFFF;
+  outline: none;
 }
 
 /* Fallback Editorial Poster (used if a project has no image) */
@@ -1435,9 +1457,12 @@ kbd {
 }
 
 .case-meta-val {
+  display: block;
   font-size: 0.92rem;
+  line-height: 1.45;
   color: var(--text-primary);
   font-weight: 500;
+  text-wrap: balance;
 }
 
 .case-content-grid {
@@ -2120,14 +2145,34 @@ kbd {
   .case-study-card {
     padding: 18px 18px;
   }
+  .work-card--has-demo .work-card-footer {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .work-card--has-demo .work-card-year {
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+  .work-card--has-demo .work-card-actions {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
   .work-card-demo,
   .work-card-cta {
-    padding: 8px 12px;
-    font-size: 0.76rem;
+    padding: 7px 11px;
+    gap: 5px;
+    font-size: 0.74rem;
   }
   .case-highlight-item {
     padding: 13px 15px;
     gap: 11px;
+  }
+}
+
+@media (max-width: 340px) {
+  .work-card--has-demo .work-card-footer,
+  .work-card--has-demo .work-card-actions {
+    flex-wrap: wrap;
   }
 }
 

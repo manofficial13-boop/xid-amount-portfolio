@@ -342,7 +342,7 @@
 
     projects.forEach((proj, idx) => {
       const card = document.createElement("article");
-      card.className = "work-card";
+      card.className = proj.liveDemoUrl ? "work-card work-card--has-demo" : "work-card";
       card.dataset.index = String(idx);
       card.setAttribute("tabindex", "0");
       card.setAttribute("aria-label", `${proj.title} — buka detail studi kasus`);

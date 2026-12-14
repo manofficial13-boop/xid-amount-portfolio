@@ -18,11 +18,11 @@ window.XID_PROJECTS = [
     role: "UI/UX & Frontend Developer",
     client: "Koma Grooming Studio",
     toolsLabel: "TECH STACK",
-    tools: "React, TypeScript, Tailwind CSS",
+    tools: "React, TypeScript, Tailwind\u00A0CSS",
     status: "Live Demo",
     image: "assets/koma-grooming-thumb.png",
     imagePosition: "center top",
-    liveDemoUrl: "https://koma-grooming.netlify.app",
+    liveDemoUrl: "https://manofficial13-boop.github.io/xid-amount-portfolio/koma-grooming/",
     poster: {
       kicker: "INTERACTIVE BOOKING SYSTEM · 2026",
       display: "KOMA GROOMING",
@@ -34,9 +34,9 @@ window.XID_PROJECTS = [
     approach:
       "Merancang sistem reservasi mandiri 3 langkah untuk studio grooming modern dengan kalkulasi durasi dan harga multi-layanan otomatis, penjagaan slot jadwal anti-bentrok, hingga pembuatan tiket booking WhatsApp terformat instan.",
     highlights: [
-      "Multi-service auto duration & price calculator",
-      "Anti-bentrok slot jadwal & auto-reset",
-      "Instant formatted WhatsApp Booking Pass"
+      "Kalkulasi durasi & total harga multi-layanan otomatis",
+      "Proteksi slot jadwal anti-bentrok dengan auto-reset",
+      "Generator Booking Pass WhatsApp terformat instan"
     ],
     deliverables: [
       "React",
@@ -46,7 +46,7 @@ window.XID_PROJECTS = [
       "WhatsApp Booking Pass"
     ],
     links: [
-      { label: "Live Demo", url: "https://koma-grooming.netlify.app" }
+      { label: "Live Demo", url: "https://manofficial13-boop.github.io/xid-amount-portfolio/koma-grooming/" }
     ]
   },
   {
